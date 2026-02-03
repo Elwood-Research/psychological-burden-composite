@@ -1,0 +1,30 @@
+# LaTeX artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.pdf
+*.gz
+*.fdb_xml
+*.fls
+
+# Explicitly include the final manuscript PDF
+!manuscript/manuscript.pdf
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+
+# Data files (usually large or sensitive)
+# But since this is a study repo, we might want to include small processed data if any.
+# For now, let's keep it clean.
+*.csv
+*.xlsx

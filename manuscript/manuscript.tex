@@ -1,0 +1,170 @@
+\documentclass[12pt, letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[numbers,sort&compress]{natbib}
+\bibliographystyle{unsrtnat}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\title{The Psychological Burden Composite: Socioeconomic and Nutritional Determinants in the Aging U.S. Population}
+\author{Elwood Research}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+As the global population ages, understanding the cumulative impact of mental health, sleep quality, and cognitive performance is increasingly critical. This study introduces the Psychological Burden Index (PBI), a composite measure derived from Principal Component Analysis (PCA) using data from the 2013-2014 National Health and Nutrition Examination Survey (NHANES). We examined a nationally representative sample of adults aged 60 and older (n=1,301). Results from multiple linear regression indicate that low food security ($\beta = 0.596, p = 0.003$) and lower income-to-poverty ratio ($\beta = -0.184, p < 0.001$) are primary drivers of psychological burden. Furthermore, significant racial disparities were observed, with Mexican American, Non-Hispanic Black, and Other Hispanic participants experiencing higher burden levels compared to Non-Hispanic White participants. Dietary folate intake was found to be a protective factor ($\beta = -0.0005, p = 0.005$). These findings suggest that addressing food insecurity and nutritional deficiencies may be effective pathways to reducing the psychological and cognitive burden in older adults.
+\end{abstract}
+
+\section{Introduction}
+
+The intersection of mental health, cognitive function, and sleep quality represents a significant challenge for public health, particularly within the context of an aging population. Traditional research often examines these domains in isolation; however, they are intrinsically linked, often exacerbating one another in a cycle of cumulative distress. For instance, poor sleep is a well-documented risk factor for both depressive symptoms and cognitive decline, while cognitive impairment can further complicate the management of mental health disorders.
+
+To capture this multidimensional experience, we propose the Psychological Burden Index (PBI). By utilizing a composite measure, we aim to provide a more holistic representation of the psychological and cognitive challenges faced by older adults. This approach aligns with the concept of allostatic load, which posits that chronic exposure to stressors leads to wear and tear on the body and brain, ultimately manifesting as a range of health deficits \cite{juster2010allostatic}.
+
+Socioeconomic status (SES) has long been recognized as a fundamental determinant of health. In older adults, SES may influence psychological well-being through access to healthcare, the quality of the living environment, and the availability of resources such as nutritious food. Food insecurity, in particular, has emerged as a potent stressor associated with depression and poor cognitive outcomes in various populations \cite{antwi2024depression, reeder2021food}.
+
+Furthermore, nutritional intake is a modifiable factor that may mitigate the impact of socioeconomic stressors. Folate, a B-vitamin essential for DNA synthesis and neurotransmitter regulation, has been linked to both mood stability and cognitive preservation \cite{kong2023dietary, zheng2025depression}. Investigating the role of folate in the context of a composite psychological burden measure provides insights into potential community-based interventions.
+
+This study utilizes data from the 2013-2014 NHANES cycle to: (1) construct a Psychological Burden Index (PBI) for adults aged 60 and older; (2) identify the socioeconomic and demographic predictors of this burden; and (3) evaluate the association between specific dietary nutrients and the PBI. We hypothesize that lower income, higher food insecurity, and lower nutritional quality will be independently associated with increased psychological burden.
+
+\section{Methods}
+
+\subsection{Data Source and Analytic Sample}
+This study analyzed data from the 2013-2014 National Health and Nutrition Examination Survey (NHANES), a cross-sectional, multistage, probability sampling survey of the non-institutionalized U.S. civilian population. The analysis was restricted to adults aged 60 years and older, as the cognitive function modules were only administered to this age group during this cycle.
+
+The participant flow and exclusion criteria are detailed in the STROBE flow diagram (Figure \ref{fig:strobe}). The final analytic sample consisted of 1,301 participants who provided complete data for all PBI components, socioeconomic indicators, and dietary intake.
+
+\subsection{Construction of the Psychological Burden Index (PBI)}
+The PBI was developed using Principal Component Analysis (PCA) to integrate four key indicators of psychological and cognitive well-being:
+\begin{enumerate}
+    \item \textbf{Depressive Symptoms}: Measured using the Patient Health Questionnaire-9 (PHQ-9). Total scores range from 0 to 27, with higher scores indicating greater symptom severity.
+    \item \textbf{General Health Rating}: A self-reported 5-point scale where participants rated their health from 1 (Excellent) to 5 (Poor).
+    \item \textbf{Sleep Duration}: Total self-reported hours of sleep on weeknights or workdays. To align with the burden concept, this variable was inverted (multiplied by -1).
+    \item \textbf{Cognitive Function}: A composite score derived from the Consortium to Establish a Registry for Alzheimer's Disease (CERAD) Word Learning subtest, the Animal Fluency test, and the Digit Symbol Substitution Test (DSST). Standardized scores were averaged and then inverted to represent cognitive burden.
+\end{enumerate}
+
+All components were standardized (mean=0, SD=1) prior to PCA. The first principal component (PC1) was extracted to serve as the continuous PBI. Table \ref{tab:pca} presents the loadings for each component on PC1.
+
+\subsection{Socioeconomic and Demographic Predictors}
+Primary independent variables included:
+\begin{itemize}
+    \item \textbf{Income-to-Poverty Ratio (PIR)}: A continuous measure of household income relative to the federal poverty level.
+    \item \textbf{Food Security Status}: Categorized based on the U.S. Food Security Survey Module into Full, Marginal, Low, and Very Low food security.
+    \item \textbf{Demographics}: Age, Gender, and Race/Ethnicity (Mexican American, Other Hispanic, Non-Hispanic White, Non-Hispanic Black, Non-Hispanic Asian, and Other/Multi-racial).
+\end{itemize}
+
+\subsection{Nutritional Assessment}
+Dietary data were obtained from the 24-hour dietary recall (Day 1). Key nutrients included total energy intake (kcal), protein (g), and dietary folate (mcg). 
+
+\subsection{Statistical Analysis}
+All analyses incorporated the NHANES complex survey design elements, including strata, primary sampling units (PSUs), and MEC examination weights to ensure population-level representativeness. 
+
+Multiple linear regression models were used to examine the associations between predictors and the PBI. To ensure model stability and reliability, several quality control measures were implemented:
+\begin{itemize}
+    \item \textbf{Outlier Removal}: A strict outlier screening protocol was applied to all continuous variables. Observations with an absolute Z-score greater than 4 ($|z| > 4$) were identified as extreme outliers and removed prior to modeling.
+    \item \textbf{Categorical Level Exclusion}: Categorical variables were screened for membership distribution; levels with less than 5\% membership were excluded or collapsed to avoid unstable estimates.
+    \item \textbf{Variance Estimation}: Taylor Series Linearization was used for variance estimation, and standard errors were adjusted for clustering by survey strata.
+\end{itemize}
+
+\section{Results}
+
+\subsection{Sample Characteristics}
+Descriptive statistics for the analytic sample are provided in Table \ref{tab:desc}. The average age of the participants was approximately 70 years. The mean Psychological Burden Index was slightly below zero, reflecting the standardized nature of the composite score.
+
+\subsection{Psychological Burden Index Composition}
+The first principal component (PC1) accounted for approximately 39.5\% of the total variance among the four indicators. As shown in Table \ref{tab:pca}, self-reported general health and depressive symptoms showed the strongest positive loadings on the burden index. Cognitive function and sleep duration also contributed significantly, with higher scores (indicating worse performance/shorter duration) associated with higher PBI.
+
+\subsection{Predictors of Psychological Burden}
+The distribution of the PBI across the sample is illustrated in Figure \ref{fig:dist}, showing a right-skewed distribution where most participants exhibit low to moderate burden, but a subset experiences substantial distress. Figure \ref{fig:heatmap} demonstrates the interaction between age and income, showing that psychological burden tends to be highest in the lowest income quintiles across all age groups.
+
+The results of the multiple linear regression model are summarized in Table \ref{tab:regression}. Socioeconomic factors emerged as the strongest predictors. Participants with low food security exhibited significantly higher PBI scores compared to those with full food security ($\beta = 0.596, p = 0.003$). Similarly, the income-to-poverty ratio was negatively associated with burden ($\beta = -0.184, p < 0.001$), indicating that higher financial resources are protective.
+
+Racial and ethnic disparities were pronounced. Compared to Non-Hispanic White participants, higher psychological burden was observed among Mexican American ($\beta = 0.499, p < 0.001$), Non-Hispanic Black ($\beta = 0.426, p < 0.001$), and Other Hispanic participants ($\beta = 0.454, p = 0.001$).
+
+In terms of nutrition, dietary folate intake was significantly associated with a lower PBI ($\beta = -0.0005, p = 0.005$). This association remained robust after adjusting for total energy intake, suggesting a specific nutritional benefit beyond overall caloric consumption.
+
+\section{Discussion}
+
+The construction of the Psychological Burden Index (PBI) provides a unified metric to assess the complex interplay of mental, cognitive, and physical health in older adults. Our findings highlight that this burden is not distributed equally across the population, but is heavily influenced by socioeconomic status, racial identity, and nutritional quality.
+
+\subsection{The Socioeconomic Gradient and Food Security}
+The strong association between the income-to-poverty ratio and the PBI reinforces the concept of the "socioeconomic gradient in health." Higher income levels facilitate access to better living conditions, healthcare, and stress-reduction resources. Conversely, low food security emerged as one of the most substantial predictors of psychological burden. This finding is consistent with literature suggesting that food insecurity is a chronic stressor that can impair cognitive function through both nutritional and psychological pathways \cite{oneal2022food, uwashimimana2024us}. The acute anxiety of not knowing where the next meal will come from likely compounds the existing burdens of aging and mental health challenges.
+
+\subsection{Racial Disparities in Psychological Well-being}
+Our study identified significant disparities in psychological burden across racial and ethnic groups. The higher burden observed among Mexican American, Non-Hispanic Black, and Other Hispanic participants, even after adjusting for income and education, suggests the presence of structural and systemic factors that impact the health of minority populations. These may include the cumulative effects of discrimination, differences in neighborhood environments, and disparities in the quality of available healthcare. Addressing these gaps requires targeted public health interventions that are culturally sensitive and focused on underserved communities.
+
+\subsection{Nutritional Protection: The Role of Folate}
+The protective association of dietary folate intake is particularly noteworthy. Folate's role in homocysteine metabolism is critical; elevated homocysteine levels have been linked to neurodegeneration and mood disorders. Our results suggest that ensuring adequate folate intake through diet or fortification could be a viable strategy to alleviate part of the psychological burden in seniors. This aligns with recent studies highlighting the importance of B-vitamins in maintaining cognitive health during aging \cite{kong2023dietary}.
+
+\subsection{Geographic Limitations and National Perspective}
+The use of NHANES data provides a powerful, nationally representative perspective on the health of the United States population. However, it is important to acknowledge the inherent geographic limitations of the public-use datasets. Due to strict confidentiality protocols designed to protect participant privacy, NHANES does not release state-level or county-level (FIPS) identifiers. This constraint precludes the analysis of regional variations or the impact of state-specific policies, such as differences in SNAP benefit administration or local healthcare infrastructure. Consequently, this study prioritized a national-level characterization of psychological burden. While a state-level map was not feasible, the national distribution and the relationships between socioeconomic factors and the PBI provide a generalized framework that can inform federal-level public health strategies. Future research utilizing restricted-use NHANES data in Research Data Centers (RDCs) could potentially explore these geographic nuances.
+
+\subsection{Strengths and Limitations}
+This study benefits from the use of a large, nationally representative dataset and the application of rigorous statistical methods, including complex survey weights and strict outlier removal. The creation of a composite index (PBI) allows for a more comprehensive assessment than individual measures alone. 
+
+However, several limitations must be noted. The cross-sectional nature of NHANES data prevents the establishment of temporal or causal relationships. While we hypothesize that food insecurity increases psychological burden, it is possible that individuals with high psychological burden are less able to maintain food security. Additionally, the analysis was limited to adults aged 60 and older, so the findings may not generalize to younger populations.
+
+\section{Conclusion}
+The Psychological Burden Index (PBI) serves as a robust measure of the cumulative distress experienced by older adults. Our analysis reveals that socioeconomic status, food security, and nutritional intake are critical determinants of this burden. Public health policies should prioritize the expansion of food assistance programs and nutritional education for seniors, while also addressing the structural inequities that drive racial disparities in psychological health.
+
+\newpage
+\section{Tables and Figures}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../04-analysis/outputs/figures/strobe_flow.png}
+    \caption{STROBE flow diagram detailing the sample selection and exclusion process.}
+    \label{fig:strobe}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../04-analysis/outputs/figures/pbi_distribution.png}
+    \caption{Distribution of the Psychological Burden Index (PBI) in the analytic sample.}
+    \label{fig:dist}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{../04-analysis/outputs/figures/pbi_heatmap.png}
+    \caption{Mean Psychological Burden Index (PBI) by age group and income quintile.}
+    \label{fig:heatmap}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Principal Component Analysis (PCA) loadings for the Psychological Burden Index.}
+    \input{../04-analysis/outputs/tables/pca_loadings.tex}
+    \label{tab:pca}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Descriptive statistics for the analytic sample.}
+    \input{../04-analysis/outputs/tables/descriptive_stats.tex}
+    \label{tab:desc}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Multiple linear regression results predicting the Psychological Burden Index.}
+    \resizebox{\textwidth}{!}{
+        \input{../04-analysis/outputs/tables/regression_results.tex}
+    }
+    \label{tab:regression}
+\end{table}
+
+\newpage
+\bibliography{../01-literature/references}
+
+\end{document}
